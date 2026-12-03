@@ -8,6 +8,8 @@ import tempfile
 import unittest
 
 RACINE = Path(__file__).resolve().parent.parent
+# Chemin de confiance : le dossier src/ du projet (aucun module de src/ ne porte
+# le nom d'un module standard). Aucun chemin externe n'est ajouté (CM1 p. 37).
 sys.path.insert(0, str(RACINE / "src"))
 
 import cyberlab  # noqa: E402

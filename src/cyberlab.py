@@ -5,7 +5,7 @@ Seule la bibliothèque standard de Python est utilisée.
 """
 
 from collections import Counter
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from types import MappingProxyType
 from urllib.parse import unquote_plus
@@ -198,7 +198,10 @@ def valider_montant(montant: Decimal) -> Decimal:
         raise ValueError("Le montant doit être fini.")
     if not 0 <= montant <= SOLDE_MAX:
         raise ValueError("Montant hors limites.")
-    arrondi = montant.quantize(CENTIME)
+    try:
+        arrondi = montant.quantize(CENTIME)
+    except InvalidOperation:
+        raise ValueError("Le montant n'est pas valide.") from None
     if arrondi != montant:
         raise ValueError("Deux décimales au maximum.")
     return arrondi
@@ -278,7 +281,7 @@ MAX_LIGNE = 4_096
 MAX_LIGNES = 100_000
 MOTIFS_SUSPECTS = (
     re.compile(r"\bUNION\s+(?:ALL\s+)?SELECT\b", re.IGNORECASE),
-    re.compile(r"\bOR\s+['’]?1['’]?\s*=\s*['’]?1\b", re.IGNORECASE),
+    re.compile(r"""\bOR\s+['"]?1['"]?\s*=\s*['"]?1\b""", re.IGNORECASE),
     re.compile(r"\bDROP\s+TABLE\b", re.IGNORECASE),
 )
 

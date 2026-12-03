@@ -8,3 +8,4 @@ Python 3.10 ou plus récent, bibliothèque standard uniquement.
     python -m unittest discover -s tests -v
     python -m pip install -r requirements-dev.txt
     python -m bandit -r src/
+    python demo_refus.py

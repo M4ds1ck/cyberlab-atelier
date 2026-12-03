@@ -68,8 +68,8 @@ def verifier_jeton(nom: str, jeton_saisi: str) -> bool:
     return secrets.compare_digest(saisi, utilisateur["jeton"].encode("utf-8"))
 
 
-def creer_session(nom: str) -> MappingProxyType:
-    """Session en lecture seule, nouvelle à chaque appel. Aucun rôle n'y figure."""
+def _creer_session(nom: str) -> MappingProxyType:
+    """Interne : réservé à authentifier. Session en lecture seule, sans rôle."""
     return MappingProxyType({"username": nom})
 
 
@@ -77,7 +77,7 @@ def authentifier(nom: str, jeton: str) -> MappingProxyType | None:
     """Renvoie une session propre à l'appelant, ou None en cas d'échec."""
     if not verifier_jeton(nom, jeton):
         return None
-    return creer_session(nom)
+    return _creer_session(nom)
 
 
 def role_de(session: MappingProxyType | None) -> str | None:
